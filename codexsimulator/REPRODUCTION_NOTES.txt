@@ -1,0 +1,191 @@
+Spaarsimulator - prompts en aanpassingen
+========================================
+
+Projectpad:
+C:\Users\Tom\Documents\AIR-D\codexsimulator
+
+Logo-bron:
+C:\Users\Tom\Documents\EUROPABANK_LOGO_BASELINE.svg
+
+
+Gebruikte prompts
+-----------------
+
+1. Initiële app
+
+Maak een React-gebaseerde webapplicatie voor een spaarsimulator.
+
+Vereisten:
+- Gebruik React, functionele componenten en hooks.
+- Bouw een spaarsimulator met jaarlijkse rente van 3%.
+- Inputvelden:
+  - Startkapitaal
+  - Maandelijkse inleg
+  - Looptijd in jaren
+- Toon het eindbedrag en eventueel een eenvoudige evolutie per jaar.
+- Gebruik een propere en moderne UI.
+- Integreer geel #fce400 als primaire accentkleur.
+- Gebruik het pad C:\Users\Tom\Documents\EUROPABANK_LOGO_BASELINE.svg naar het SVG-logo, resize het en toon dit in de header.
+- Maak een correcte robots.txt met toegang voor alle crawlers en geen blokkeringen.
+- Zorg dat de app responsief is, mobile-first.
+
+Technisch:
+- Gebruik duidelijke componentstructuur, bijvoorbeeld Header, Simulator, Result.
+- Hou de code leesbaar en modulair.
+- Gebruik geen overbodige libraries tenzij nuttig.
+- Voeg basisvalidatie toe aan inputs.
+
+Output:
+- Volledige React code met componenten en styling.
+- robots.txt bestand.
+- Korte uitleg hoe te runnen.
+
+
+2. Tests
+
+write test to test the codexsimulator
+
+
+3. Empty page fix
+
+i get an empty page on http://127.0.0.1:5173/
+
+
+4. Spaartarieven
+
+Maak een wijziging aan de bestaande simulator, zorg ervoor dat er een keuze kan gemaakt worden uit drie spaartarieven 1% 2.5% en 3%.
+
+
+5. Reproductienotities
+
+export the used pomps and ajustments into a text file so i can reproduce the same app
+
+
+Belangrijkste aanpassingen
+--------------------------
+
+1. React/Vite app opgezet
+
+- Aangemaakt:
+  - package.json
+  - index.html
+  - src/main.jsx
+  - src/App.jsx
+  - src/components/Header.jsx
+  - src/components/Simulator.jsx
+  - src/components/Result.jsx
+  - src/styles.css
+  - public/robots.txt
+  - .gitignore
+- Het Europabank-logo is gekopieerd naar:
+  - public/europabank-logo.svg
+- robots.txt bevat:
+  User-agent: *
+  Allow: /
+
+
+2. Simulatorfunctionaliteit
+
+- Startkapitaal, maandelijkse inleg en looptijd zijn controlled React inputs.
+- Resultaat wordt live berekend met useMemo.
+- Maandelijkse samengestelde rente wordt gebruikt:
+  monthlyRate = annualRate / 12
+  balance = balance * (1 + monthlyRate) + monthlyDeposit
+- Jaarlijkse evolutie wordt opgebouwd na elke 12 maanden.
+- Basisvalidatie:
+  - Startkapitaal moet 0 of hoger zijn.
+  - Maandelijkse inleg moet 0 of hoger zijn.
+  - Looptijd moet tussen 1 en 60 jaar liggen.
+  - Spaartarief moet een van de toegestane waarden zijn.
+
+
+3. Spaartarieven toegevoegd
+
+- De vaste 3% rente is vervangen door een keuze uit:
+  - 1%
+  - 2.5%
+  - 3%
+- 3% blijft de standaardwaarde.
+- De gekozen rente wordt gebruikt in calculateSavings.
+- De UI toont het actieve tarief in de formulierbadge.
+- De tariefkeuze is gebouwd met radio-inputs, gestyled als segmentknoppen.
+
+
+4. Testsetup toegevoegd
+
+- Toegevoegd:
+  - vite.config.js
+  - src/test/setup.js
+  - src/components/Simulator.test.jsx
+- Dependencies:
+  - vitest
+  - jsdom
+  - @testing-library/react
+  - @testing-library/jest-dom
+  - @testing-library/user-event
+- package.json scripts:
+  - npm test
+  - npm run test:watch
+- Tests controleren:
+  - renteberekening
+  - parsing van komma-decimalen
+  - validatie
+  - standaardresultaat
+  - live herberekening na inputwijzigingen
+  - live herberekening na spaartariefwijziging
+
+
+5. Empty page opgelost
+
+- Oorzaak:
+  Vite compileerde JSX naar React.createElement(...), maar enkele componenten importeerden React niet.
+- Oplossing:
+  React import toegevoegd aan:
+  - src/App.jsx
+  - src/components/Header.jsx
+  - src/components/Result.jsx
+  - src/components/Simulator.jsx
+
+
+Commando's om te reproduceren
+-----------------------------
+
+1. Ga naar de projectmap:
+
+cd C:\Users\Tom\Documents\AIR-D\codexsimulator
+
+2. Installeer dependencies:
+
+npm install
+
+3. Start de development server:
+
+npm run dev
+
+4. Open de app:
+
+http://127.0.0.1:5173/
+
+5. Tests draaien:
+
+npm test
+
+6. Productiebuild maken:
+
+npm run build
+
+
+Belangrijke bestanden
+---------------------
+
+- src/App.jsx
+- src/main.jsx
+- src/components/Header.jsx
+- src/components/Simulator.jsx
+- src/components/Result.jsx
+- src/components/Simulator.test.jsx
+- src/styles.css
+- public/robots.txt
+- public/europabank-logo.svg
+- package.json
+- vite.config.js
